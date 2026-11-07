@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTAGE — Prague Residences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--cream:#f4f1ec;--gold:#c9a46a;--muted:#77716a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:'Inter Tight',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;color:#fff;mix-blend-mode:difference}
+nav .logo{font-weight:800;letter-spacing:.32em;font-size:15px}
+nav ul{display:flex;gap:32px;list-style:none;font-size:13px;letter-spacing:.04em}
+nav .cta{border:1px solid currentColor;padding:9px 18px;border-radius:40px;font-size:13px}
+@media(max-width:760px){nav ul{display:none}}
+
+/* 1 HERO + DIVE */
+#hero{height:100vh;position:relative}
+.hero-stage{position:relative;height:100vh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0}
+.hero-img img{transform:scale(1.05)}
+.aerial-img{opacity:0}
+.hero-copy{position:absolute;left:4vw;bottom:9vh;color:#fff;max-width:760px;z-index:3}
+.hero-copy h1{font-size:clamp(48px,8.4vw,138px);line-height:.92;letter-spacing:-.02em}
+.hero-copy p{margin-top:22px;font-size:clamp(14px,1.2vw,17px);opacity:.85;max-width:420px;line-height:1.55}
+.hero-copy .btn{display:inline-block;margin-top:28px;background:#fff;color:#111;padding:14px 26px;border-radius:40px;font-size:14px;font-weight:500}
+.scroll-hint{position:absolute;right:4vw;bottom:9vh;color:#fff;font-size:12px;letter-spacing:.2em;z-index:3}
+.mask{width:100%;height:100%;opacity:0;z-index:4}
+.frame-wrap{position:absolute;inset:0;z-index:5;pointer-events:none}
+.frame-caption{position:absolute;left:4vw;right:4vw;bottom:5vh;display:flex;justify-content:space-between;color:#fff;font-size:12px;letter-spacing:.18em;opacity:0;z-index:6}
+
+/* 3 CHEVRONS */
+#chev{background:var(--cream);padding:18vh 0 14vh;overflow:hidden}
+.chev-svg{width:130vw;margin-left:-15vw;height:auto;display:block}
+.ghost{position:relative;text-align:center;margin-top:8vh;padding:0 4vw}
+.ghost h2{font-size:clamp(34px,5.2vw,86px);line-height:1;letter-spacing:-.02em;font-weight:500}
+.ghost h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.ghost .g2{position:absolute;inset:0;padding:0 4vw;color:var(--gold);opacity:.55;filter:blur(6px)}
+
+/* 4 STORY */
+#story{padding:10vh 4vw 18vh;display:grid;grid-template-columns:repeat(12,1fr);gap:2vw;align-items:start}
+.story-text{grid-column:1/6;padding-top:6vh}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.story-text h3{font-size:clamp(30px,3.6vw,58px);line-height:1.04;margin:18px 0 26px;letter-spacing:-.01em;font-weight:500}
+.story-text p{color:#4b4640;line-height:1.7;font-size:16px;max-width:440px}
+.line{display:block;overflow:hidden}.line>span{display:block}
+.story-a{grid-column:7/11;aspect-ratio:3/4;overflow:hidden}
+.story-b{grid-column:9/13;aspect-ratio:16/10;overflow:hidden;margin-top:-12vh}
+.story-c{grid-column:2/7;aspect-ratio:16/10;overflow:hidden;margin-top:-6vh}
+.story-a img,.story-b img,.story-c img{height:120%}
+@media(max-width:760px){#story{display:block}.story-a,.story-b,.story-c{margin:6vh 0 0}}
+
+/* 5 HOW WE HELP */
+#help{position:relative;height:100vh;background:#0c0c0c;color:#fff;overflow:hidden}
+#help .bg{position:absolute;inset:0;opacity:0}
+#help .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.25))}
+.help-inner{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;padding:0 4vw}
+.help-left .eyebrow{color:#aaa}
+.help-left h3{font-size:clamp(22px,2.2vw,34px);font-weight:500;margin-top:14px;line-height:1.15}
+.help-desc{position:relative;height:9em;font-size:15px;line-height:1.6;color:#d6d2cc}
+.help-desc p{position:absolute;inset:0;opacity:0}
+.wheel{height:1em;overflow:hidden;font-size:clamp(70px,12vw,190px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.wheel-track div{height:1em;display:flex;align-items:center;gap:.25em}
+.wheel-track svg{width:.45em;height:.45em}
+@media(max-width:760px){.help-inner{grid-template-columns:1fr;align-content:center;gap:5vh}}
+
+/* 6 SERVICES */
+#services{padding:16vh 4vw}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:4vw;margin-bottom:6vh}
+.sec-head h3{font-size:clamp(36px,5vw,80px);line-height:.98;letter-spacing:-.02em;font-weight:500}
+.sec-head p{max-width:360px;color:#4b4640;line-height:1.6}
+.cards{display:flex;gap:1.2vw;height:62vh}
+.card{flex:1;position:relative;overflow:hidden;border-radius:4px;transition:flex .8s cubic-bezier(.7,0,.2,1);color:#fff;cursor:pointer}
+.card:hover{flex:2.3}
+.card img{transition:transform 1.2s}.card:hover img{transform:scale(1.06)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%)}
+.card .c-txt{position:absolute;left:24px;bottom:24px;right:24px;z-index:2}
+.card h4{font-size:clamp(20px,1.9vw,30px);font-weight:500}
+.card .c-txt p{font-size:14px;opacity:.85;margin-top:8px;max-width:320px}
+@media(max-width:760px){.cards{flex-direction:column;height:auto}.card{height:40vh}}
+
+/* 7 DISTRICTS */
+#districts{background:#e9e4dc;padding:16vh 4vw}
+.dist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.dist{overflow:hidden}
+.dist .ph{aspect-ratio:3/4;overflow:hidden}.dist .ph img{height:118%}
+.dist:nth-child(2){margin-top:12vh}.dist:nth-child(3){margin-top:4vh}
+.dist h4{font-size:30px;margin-top:20px}
+.dist .meta{display:flex;gap:28px;margin-top:12px;font-size:14px;color:#4b4640}
+.dist .meta b{display:block;font-size:34px;font-weight:500;color:var(--ink)}
+@media(max-width:760px){.dist-grid{grid-template-columns:1fr}.dist:nth-child(n){margin-top:6vh}}
+
+/* 8 AGENTS */
+#agents{padding:16vh 4vw}
+.agent-row{display:flex;gap:1.2vw;height:70vh}
+.agent{flex:1;position:relative;overflow:hidden;transition:flex .8s cubic-bezier(.7,0,.2,1)}
+.agent img{filter:grayscale(1) contrast(1.05);transition:filter .8s,transform 1.2s}
+.agent:hover{flex:1.7}.agent:hover img{filter:none;transform:scale(1.04)}
+.agent .nm{position:absolute;left:20px;bottom:20px;color:#fff;z-index:2}
+.agent .nm b{display:block;font-size:22px;font-weight:500}.agent .nm span{font-size:13px;opacity:.8}
+.agent::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%)}
+@media(max-width:760px){.agent-row{flex-direction:column;height:auto}.agent{height:60vh}}
+
+/* 9 FINALE */
+#finale{position:relative;height:100vh;overflow:hidden;background:#05070b;color:#fff}
+#finale .bg{position:absolute;inset:0}
+#finale .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.8))}
+.fin-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4vw}
+.word{position:relative;font-weight:800;font-size:clamp(64px,15vw,260px);letter-spacing:.04em;line-height:1}
+.word .base span{display:inline-block}
+.word .fill{position:absolute;inset:0;background:url(img/sunset.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+.fin-inner p{font-size:clamp(16px,1.6vw,22px);margin-top:26px;opacity:0}
+.fin-inner .btn{margin-top:30px;background:#fff;color:#111;padding:15px 30px;border-radius:40px;font-weight:500;opacity:0}
+
+/* 10 FOOTER */
+footer{background:#05070b;color:#cfcac2;padding:10vh 4vw 6vh;display:grid;grid-template-columns:2fr 1fr 1fr;gap:4vw;font-size:14px}
+footer h5{color:#fff;font-size:13px;letter-spacing:.2em;margin-bottom:16px;font-weight:500}
+footer form{display:flex;border-bottom:1px solid #555;margin-top:14px;max-width:420px}
+footer input{flex:1;background:none;border:0;color:#fff;padding:12px 0;font:inherit;outline:none}
+footer button{background:none;border:0;color:#fff;font:inherit;cursor:pointer}
+footer li{list-style:none;margin:7px 0}
+.legal{grid-column:1/-1;border-top:1px solid #222;padding-top:24px;font-size:12px;color:#777;display:flex;justify-content:space-between}
+@media(max-width:760px){footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VANTAGE</div>
+  <ul><li>Buy</li><li>Sell</li><li>Rent</li><li>Districts</li><li>Agents</li></ul>
+  <a class="cta" href="#finale">Book a viewing</a>
+</nav>
+
+<!-- 1 + 2 HERO / DIVE -->
+<section id="hero">
+  <div class="hero-stage">
+    <div class="layer aerial-img"><img src="img/aerial1.jpg" alt="Prague from above"></div>
+    <div class="layer hero-img"><img src="img/hero.jpg" alt="Glass villa above the clouds"></div>
+    <div class="hero-copy">
+      <h1>Live Above<br><span class="serif"><i>It All.</i></span></h1>
+      <p>Prague's most considered homes, curated for people who measure a place by its view.</p>
+      <a class="btn" href="#districts">Explore residences</a>
+    </div>
+    <div class="scroll-hint">SCROLL ↓</div>
+    <svg class="layer mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+      <defs><mask id="m" maskUnits="userSpaceOnUse" x="-6000" y="-6000" width="13600" height="12900"><rect x="-6000" y="-6000" width="13600" height="12900" fill="#fff"/>
+        <text id="mt" x="800" y="450" text-anchor="middle" dominant-baseline="central" font-family="Inter Tight" font-weight="800" font-size="290" letter-spacing="-10" fill="#000">VANTAGE</text></mask></defs>
+      <rect x="-6000" y="-6000" width="13600" height="12900" fill="#f4f1ec" mask="url(#m)"/>
+      <text id="mtRef" x="800" y="450" text-anchor="middle" dominant-baseline="central" font-family="Inter Tight" font-weight="800" font-size="290" letter-spacing="-10" opacity="0">VANTAGE</text>
+    </svg>
+    <div class="frame-caption"><span>PRAGUE · 50.08° N</span><span>RESIDENCES SINCE 2026</span></div>
+  </div>
+</section>
+
+<!-- 3 CHEVRONS -->
+<section id="chev">
+  <svg class="chev-svg" viewBox="0 0 1300 360" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <clipPath id="chevClip">
+        <path d="M0 0 L240 0 L420 180 L240 360 L0 360 L180 180 Z"/>
+        <path d="M430 0 L670 0 L850 180 L670 360 L430 360 L610 180 Z"/>
+        <path d="M860 0 L1100 0 L1280 180 L1100 360 L860 360 L1040 180 Z"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#chevClip)">
+      <image id="chevImg" href="img/aerial2.jpg" x="-200" y="-160" width="1700" height="956" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  </svg>
+  <div class="ghost">
+    <h2 class="g1">This isn't just about <em>real estate.</em></h2>
+    <h2 class="g2" aria-hidden="true">This isn't just about <em>real estate.</em></h2>
+  </div>
+</section>
+
+<!-- 4 STORY -->
+<section id="story">
+  <div class="story-text">
+    <div class="eyebrow">Our perspective</div>
+    <h3><span class="line"><span>We sell the view</span></span><span class="line"><span>before we sell</span></span><span class="line"><span class="serif"><i>the walls.</i></span></span></h3>
+    <p>Every residence we represent is chosen for light, height and the city it frames. From Art Nouveau apartments in Vinohrady to riverside penthouses in Smíchov — we know which window catches the castle at sunset.</p>
+  </div>
+  <div class="story-a"><img data-speed="-12" src="img/red2.jpg" alt="Woman at a penthouse window"></div>
+  <div class="story-b"><img data-speed="-22" src="img/garden.jpg" alt="Rooftop garden"></div>
+  <div class="story-c"><img data-speed="-8" src="img/buy.jpg" alt="Bright apartment interior"></div>
+</section>
+
+<!-- 5 HOW WE HELP -->
+<section id="help">
+  <div class="bg"><img src="img/buy.jpg" alt=""></div>
+  <div class="bg"><img src="img/sell1.jpg" alt=""></div>
+  <div class="bg"><img src="img/rent.jpg" alt=""></div>
+  <div class="help-inner">
+    <div class="help-left"><div class="eyebrow">Services</div><h3>How VANTAGE<br>can help you</h3></div>
+    <div class="wheel"><div class="wheel-track">
+      <div>Buy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div>Sell <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div>Rent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+    </div></div>
+    <div class="help-desc">
+      <p>Off-market access to Prague's finest addresses. We shortlist, negotiate and handle every legal step — in English, start to keys.</p>
+      <p>Pricing grounded in real data, photography that sells the view, and buyers vetted before they ever step inside.</p>
+      <p>Furnished, design-led homes for expats and executives, from three months to three years. Fully managed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 SERVICES -->
+<section id="services">
+  <div class="sec-head"><h3>Beyond<br><span class="serif"><i>the transaction</i></span></h3><p>One team for everything that comes after the signature.</p></div>
+  <div class="cards">
+    <div class="card"><img src="img/aerial1.jpg" alt=""><div class="c-txt"><h4>Mortgage Advisory</h4><p>Czech and international lenders compared for you.</p></div></div>
+    <div class="card"><img src="img/sell1.jpg" alt=""><div class="c-txt"><h4>Property Management</h4><p>Tenants, maintenance and reporting — handled.</p></div></div>
+    <div class="card"><img src="img/rent.jpg" alt=""><div class="c-txt"><h4>Interior Design</h4><p>Turnkey styling that lifts value and rent.</p></div></div>
+  </div>
+</section>
+
+<!-- 7 DISTRICTS -->
+<section id="districts">
+  <div class="sec-head"><h3>What €800K<br><span class="serif"><i>buys in Prague</i></span></h3><p>Same budget, three very different lives. Indicative figures for prime residential stock.</p></div>
+  <div class="dist-grid">
+    <div class="dist"><div class="ph"><img data-speed="-10" src="img/vinohrady.jpg" alt="Vinohrady"></div><h4 class="serif">Vinohrady</h4><div class="meta"><div><b data-count="95">0</b>m²</div><div><b data-count="3">0</b>bedrooms</div><div><b data-count="1905" data-plain>0</b>built</div></div></div>
+    <div class="dist"><div class="ph"><img data-speed="-16" src="img/holesovice.jpg" alt="Holešovice"></div><h4 class="serif">Holešovice</h4><div class="meta"><div><b data-count="120">0</b>m²</div><div><b data-count="3">0</b>bedrooms</div><div><b data-count="2019" data-plain>0</b>built</div></div></div>
+    <div class="dist"><div class="ph"><img data-speed="-12" src="img/smichov.jpg" alt="Smíchov"></div><h4 class="serif">Smíchov</h4><div class="meta"><div><b data-count="105">0</b>m²</div><div><b data-count="2">0</b>bedrooms</div><div><b data-count="2023" data-plain>0</b>built</div></div></div>
+  </div>
+</section>
+
+<!-- 8 AGENTS -->
+<section id="agents">
+  <div class="sec-head"><h3>Meet<br><span class="serif"><i>our agents</i></span></h3><p>Locals with international clients. Ten languages between them, one city.</p></div>
+  <div class="agent-row">
+    <div class="agent"><img src="img/agent1.jpg" alt=""><div class="nm"><b>Elena Marková</b><span>Partner · Vinohrady & Malá Strana</span></div></div>
+    <div class="agent"><img src="img/agent2.jpg" alt=""><div class="nm"><b>Tomáš Berger</b><span>Head of Sales · New developments</span></div></div>
+    <div class="agent"><img src="img/agent3.jpg" alt=""><div class="nm"><b>Daniel Kříž</b><span>Rentals · Holešovice & Karlín</span></div></div>
+  </div>
+</section>
+
+<!-- 9 FINALE -->
+<section id="finale">
+  <div class="bg"><img src="img/night.jpg" alt=""></div>
+  <div class="fin-inner">
+    <div class="word"><div class="base">VANTAGE</div><div class="fill" aria-hidden="true">VANTAGE</div></div>
+    <p>Let's find your view.</p>
+    <a class="btn" href="#top">Book a private viewing</a>
+  </div>
+</section>
+
+<footer>
+  <div><h5>NEWSLETTER</h5><p>New listings before they go public. Once a month.</p>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you ✓'"><input type="email" placeholder="Your email" required><button>Subscribe →</button></form></div>
+  <div><h5>OFFICE</h5><ul><li>Národní 12, Prague 1</li><li>+420 222 000 000</li><li>hello@vantage.example</li></ul></div>
+  <div><h5>EXPLORE</h5><ul><li>Buy</li><li>Sell</li><li>Rent</li><li>Agents</li></ul></div>
+  <div class="legal"><span>© 2026 VANTAGE Prague Residences — fictional concept</span><span>Imagery generated with Higgsfield Soul</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const mm = gsap.matchMedia();
+
+/* 1–2 HERO: logo window → dive through → frame shrinks to 4:5 → opens to 21:9 */
+/* zoom origin = centre of the T stem (char index 3), measured on an invisible copy of the text */
+const tOrigin = () => { try { const e=document.getElementById("mtRef").getExtentOfChar(3); if(e.width>0) return `${e.x+e.width/2} ${e.y+e.height*.55}`; } catch(err){} return "808 468"; };
+gsap.set(".aerial-img",{opacity:1});
+/* clip-path driven from plain numbers: the browser shortens inset() strings, which made GSAP mis-pair values */
+const stage=document.querySelector(".hero-stage"), clip={t:0,r:0,b:0,l:0};
+const applyClip=()=>stage.style.clipPath=`inset(${clip.t}% ${clip.r}% ${clip.b}% ${clip.l}%)`;
+const tl = gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:"+=320%",scrub:1,pin:true,invalidateOnRefresh:true}});
+tl.to(".hero-copy,.scroll-hint",{opacity:0,y:-40,duration:.5})
+  .to(".mask",{opacity:1,duration:.6},"<.1")
+  .fromTo("#mt",{scale:1},{scale:90,svgOrigin:tOrigin,duration:1.6,ease:"power3.in"})
+  .set(".mask",{opacity:0})
+  .to(".hero-img img",{scale:1.25,duration:1.4},0.4)
+  .to(clip,{t:12,r:35,b:12,l:35,duration:1,ease:"power2.inOut",onUpdate:applyClip})
+  .to(".hero-img",{opacity:0,duration:.7},"<.2")
+  .to(clip,{t:22,r:0,b:22,l:0,duration:1,ease:"power2.inOut",onUpdate:applyClip})
+  .to(".frame-caption",{opacity:1,duration:.4},"<.5")
+  .to(clip,{t:0,r:0,b:0,l:0,duration:.8,ease:"power2.inOut",onUpdate:applyClip});
+document.fonts.ready.then(()=>ScrollTrigger.refresh());
+
+/* 3 CHEVRONS slide + image drift, ghost text snaps in */
+gsap.fromTo(".chev-svg",{x:"18vw"},{x:"-18vw",ease:"none",scrollTrigger:{trigger:"#chev",start:"top bottom",end:"bottom top",scrub:true}});
+gsap.fromTo("#chevImg",{attr:{x:-320}},{attr:{x:-80},ease:"none",scrollTrigger:{trigger:"#chev",start:"top bottom",end:"bottom top",scrub:true}});
+gsap.fromTo(".ghost .g2",{x:-36,y:18,opacity:.6,filter:"blur(8px)"},{x:0,y:0,opacity:0,filter:"blur(0px)",ease:"power2.out",scrollTrigger:{trigger:".ghost",start:"top 85%",end:"top 45%",scrub:true}});
+gsap.from(".ghost .g1",{opacity:0,y:30,scrollTrigger:{trigger:".ghost",start:"top 85%",end:"top 55%",scrub:true}});
+
+/* 4 STORY line reveal */
+gsap.from(".story-text .line>span",{yPercent:110,stagger:.12,duration:1,ease:"power3.out",scrollTrigger:{trigger:".story-text",start:"top 75%"}});
+gsap.from(".story-text p",{opacity:0,y:20,duration:1,delay:.4,scrollTrigger:{trigger:".story-text",start:"top 75%"}});
+
+/* parallax for any img[data-speed] */
+gsap.utils.toArray("img[data-speed]").forEach(img=>{
+  gsap.fromTo(img,{yPercent:0},{yPercent:+img.dataset.speed,ease:"none",scrollTrigger:{trigger:img.parentElement,start:"top bottom",end:"bottom top",scrub:true}});
+});
+/* story frames change aspect while entering */
+gsap.utils.toArray(".story-a,.story-b,.story-c").forEach(el=>{
+  gsap.fromTo(el,{clipPath:"inset(18% 10% 18% 10%)"},{clipPath:"inset(0% 0% 0% 0%)",ease:"power2.out",scrollTrigger:{trigger:el,start:"top 95%",end:"top 45%",scrub:true}});
+});
+
+/* 5 HELP: pinned wheel Buy → Sell → Rent with crossfading backgrounds */
+const bgs = gsap.utils.toArray("#help .bg"), ds = gsap.utils.toArray(".help-desc p");
+gsap.set([bgs[0],ds[0]],{opacity:1});
+const ht = gsap.timeline({scrollTrigger:{trigger:"#help",start:"top top",end:"+=220%",scrub:1,pin:true}});
+[1,2].forEach(i=>{
+  ht.to(".wheel-track",{yPercent:-(100/3)*i,duration:1,ease:"power2.inOut"})
+    .to(bgs[i-1],{opacity:0,duration:.8},"<").to(bgs[i],{opacity:1,duration:.8},"<")
+    .to(ds[i-1],{opacity:0,y:-10,duration:.5},"<").fromTo(ds[i],{opacity:0,y:10},{opacity:1,y:0,duration:.5},"<.3")
+    .to({}, {duration:.4});
+});
+
+/* 6 cards & 8 agents rise in */
+gsap.utils.toArray(".card,.agent").forEach((el,i)=>gsap.from(el,{y:80,opacity:0,duration:1,delay:(i%3)*.12,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}}));
+
+/* 7 counters */
+gsap.utils.toArray("[data-count]").forEach(el=>{
+  const end=+el.dataset.count, o={v:el.hasAttribute("data-plain")?end-60:0};
+  gsap.to(o,{v:end,duration:1.6,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:"top 85%"}});
+});
+
+/* 9 FINALE: letters fly in on their own arcs, assemble, then fill with sunset */
+const base=document.querySelector(".word .base");
+base.innerHTML=base.textContent.split("").map(c=>`<span>${c}</span>`).join("");
+const letters=base.querySelectorAll("span");
+const ft=gsap.timeline({scrollTrigger:{trigger:"#finale",start:"top top",end:"+=200%",scrub:1,pin:true}});
+letters.forEach((l,i)=>{
+  const side=i<3?-1:i>3?1:0;
+  ft.fromTo(l,{y:"90vh",x:`${side*(25+i*4)}vw`,rotation:side*90-30+i*12,opacity:0},
+    {keyframes:[{y:"30vh",x:`${side*(10+i*2)}vw`,rotation:side*25,opacity:1,ease:"power1.out"},{y:0,x:0,rotation:0,ease:"power2.out"}],duration:1.2},i*.12);
+});
+ft.to("#finale .bg img",{scale:1.12,duration:2},0)
+  .to(".word .fill",{opacity:1,duration:.6})
+  .to(".word .base",{opacity:0,duration:.6},"<")
+  .to(".fin-inner p",{opacity:1,y:-6,duration:.4})
+  .to(".fin-inner .btn",{opacity:1,duration:.4},"<.15");
+</script>
+</body>
+</html>
