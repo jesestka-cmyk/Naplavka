@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ilustro – Katalog realizací</title>
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@300;400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5a623'/%3E%3C/svg%3E">
+<style>
+/* layout: full-screen hero (drifting photo mosaic under a dark veil lit by a moving spotlight, title switching on like a light sign); then one continuous masonry of all photos with small captions; one-line contact footer */
+:root{
+  --bg:#08090c; --bg-2:#0b0d12; --ink:#eef0f5; --ink-dim:#98a0b0; --ink-faint:#5b6273;
+  --warm:#f5a623; --hair:rgba(255,255,255,.09);
+  --display:"Space Grotesk",-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(16px,4vw,56px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block}
+::selection{background:var(--warm);color:#111}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+
+.mark{position:absolute;z-index:5;top:24px;left:var(--pad);font:500 22px/1 var(--display);letter-spacing:-.04em;text-decoration:none}
+.mark i{font-style:normal;color:var(--warm)}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.mosaic{position:absolute;left:-20%;right:-20%;top:-30%;transform:rotate(-8deg)}
+.mosaic .track{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:8px;animation:drift 90s linear infinite}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+@keyframes drift{to{transform:translateY(calc(-50% - 4px))}}
+.veil{position:absolute;inset:0;background:var(--bg);opacity:.93;
+  -webkit-mask-image:radial-gradient(circle var(--r,260px) at var(--mx,50%) var(--my,45%),transparent 0,transparent 25%,#000 100%);
+          mask-image:radial-gradient(circle var(--r,260px) at var(--mx,50%) var(--my,45%),transparent 0,transparent 25%,#000 100%)}
+.glow{position:absolute;left:0;top:0;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.2),transparent 60%);transform:translate(var(--gx,50vw),var(--gy,45vh));pointer-events:none;mix-blend-mode:screen}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero-copy{position:relative;z-index:3;padding:0 var(--pad);pointer-events:none}
+.hero h1{margin:0;font:500 clamp(54px,11vw,170px)/.88 var(--display);letter-spacing:-.055em;color:#fff}
+.hero h1 .l{display:inline-block;opacity:.06;animation:on .9s steps(1,end) forwards;animation-delay:calc(.35s + var(--i) * 70ms)}
+.hero h1 .dot{color:var(--warm);text-shadow:0 0 24px rgba(245,166,35,.8)}
+@keyframes on{0%{opacity:.06;text-shadow:none}18%{opacity:1;text-shadow:0 0 30px rgba(245,166,35,.7)}26%{opacity:.15}38%{opacity:1;text-shadow:0 0 34px rgba(245,166,35,.75)}100%{opacity:1;text-shadow:0 0 22px rgba(255,190,90,.28)}}
+.hero p{margin:24px auto 0;max-width:40ch;color:var(--ink-dim);font-size:clamp(14px,1.2vw,17px);opacity:0;animation:fade 1s ease 1.8s forwards}
+.down{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);width:1px;height:46px;background:var(--hair);overflow:hidden;opacity:0;animation:fade 1s ease 2.2s forwards}
+.down::after{content:"";position:absolute;left:0;top:0;width:1px;height:50%;background:var(--warm);animation:drop 1.8s ease-in-out infinite}
+@keyframes fade{to{opacity:1}}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:translateY(200%)}}
+@media (max-width:640px){.mosaic .track{--cols:5}.mosaic{top:-20%}}
+
+/* photos */
+.photos{padding:clamp(40px,8vh,90px) var(--pad) 0;display:flex;align-items:flex-start;gap:clamp(14px,2vw,28px)}
+.photos .col{flex:1;min-width:0}
+.ph{margin:0 0 clamp(26px,3.5vw,48px);cursor:zoom-in;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ph.in{opacity:1;transform:none}
+.ph .im{border-radius:10px;overflow:hidden;background:var(--bg-2) center/cover no-repeat}
+.ph img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .5s;filter:brightness(.94)}
+.ph:hover img{transform:scale(1.03);filter:brightness(1.05)}
+.ph figcaption{margin-top:10px;display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.ph figcaption b{font-weight:500;color:var(--ink-dim)}
+
+/* footer */
+.foot{margin-top:clamp(40px,8vh,90px);padding:28px var(--pad) 36px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font:500 13px var(--display);color:var(--ink-dim)}
+.foot a{text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--warm)}
+.foot .mk{font-size:18px;color:var(--ink);letter-spacing:-.04em;margin-right:auto}
+.foot .mk i{font-style:normal;color:var(--warm)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(4,5,7,.97);display:grid;grid-template-rows:1fr auto;padding:64px 12px 18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb .stage{min-height:0;display:grid;place-items:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;touch-action:pan-y}
+.lb .lbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--pad) 0;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.lb .navs{display:flex;gap:8px}
+.rb{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;color:var(--ink);transition:border-color .2s}
+.rb:hover{border-color:var(--warm)}
+.rb:focus-visible{outline:2px solid var(--warm)}
+.lb .x{position:absolute;top:12px;right:var(--pad)}
+@media (prefers-reduced-motion:reduce){
+  .mosaic .track,.down::after{animation:none}
+  .hero h1 .l{animation:none;opacity:1}
+  .hero p,.down{animation:none;opacity:1}
+  .ph{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<a class="mark" href="#top" aria-label="ilustro">ilustro<i>.</i></a>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Katalog realizací">
+    <div class="mosaic" aria-hidden="true"><div class="track" id="track"></div></div>
+    <div class="veil" id="veil"></div>
+    <div class="glow" id="glow"></div>
+    <div class="hero-copy">
+      <h1 id="title" aria-label="Katalog realizací.">Katalog<br>realizací<span class="dot">.</span></h1>
+      <p>Světelná písmena, loga, boxy a instalace z naší dílny v Letňanech.</p>
+    </div>
+    <span class="down" aria-hidden="true"></span>
+  </section>
+
+  <section class="photos" id="photos" aria-label="Realizace"></section>
+</main>
+
+<footer class="foot">
+  <span class="mk">ilustro<i>.</i></span>
+  <span>Jaroslav Klimeš</span>
+  <a href="tel:+420731426616">+420 731 426 616</a>
+  <a href="mailto:jaroslav.klimes@ilustro.cz">jaroslav.klimes@ilustro.cz</a>
+  <a href="https://ilustro.cz" target="_blank" rel="noopener">ilustro.cz ↗</a>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotka" aria-hidden="true">
+  <button class="rb x" type="button" id="lbX" aria-label="Zavřít"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <div class="lbar"><span id="lbNum"></span><div class="navs"><button class="rb" type="button" id="lbPrev" aria-label="Předchozí">←</button><button class="rb" type="button" id="lbNext" aria-label="Další">→</button></div></div>
+</div>
+
+<script>
+(() => {
+const DATA = [[1,"pismena",1077,1200],[2,"pismena",900,1200],[3,"pismena",1077,1200],[4,"pismena",1000,1200],[5,"pismena",1200,515],[6,"pismena",1077,1200],[7,"pismena",1077,1200],[8,"pismena",900,1200],[9,"pismena",1200,675],[10,"pismena",1200,1077],[11,"pismena",1200,515],[12,"pismena",1077,1200],[13,"pismena",1200,1077],[14,"pismena",1200,515],[15,"pismena",394,1200],[16,"pismena",1077,1200],[17,"pismena",1077,1200],[18,"pismena",1077,1200],[19,"pismena",1077,1200],[20,"pismena",1000,1200],[21,"pismena",1000,1200],[22,"loga",1077,1200],[23,"loga",1077,1200],[24,"loga",1000,1200],[25,"loga",1077,1200],[26,"loga",1077,1200],[27,"loga",1077,1200],[28,"loga",900,1200],[29,"loga",900,1200],[30,"loga",1077,1200],[31,"loga",1077,1200],[32,"loga",1077,1200],[33,"boxy",976,1088],[34,"boxy",1200,468],[35,"boxy",900,1200],[36,"boxy",900,1200],[37,"boxy",1200,1077],[38,"boxy",900,1200],[39,"boxy",1200,676],[40,"boxy",1200,515],[41,"boxy",1000,1200],[42,"objekty",896,1200],[43,"objekty",976,1088],[44,"instalace",1200,900],[45,"instalace",1077,1200],[46,"instalace",1200,900],[47,"instalace",1081,1200],[48,"instalace",1200,817],[49,"instalace",1077,1200],[50,"instalace",902,1200],[51,"instalace",1200,900],[52,"instalace",1200,900],[53,"instalace",1200,1200],[54,"instalace",1200,900],[55,"instalace",1000,1200]].map(([i, c, w, h]) => ({ i, c, w, h }));
+const NAME = { pismena: '3D písmena', loga: '3D logo', boxy: 'Světelný box', objekty: '3D objekt', instalace: 'Instalace' };
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const src = i => `img/k${pad(i)}.webp`, th = i => `th/k${pad(i)}.webp`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* title letters switch on one by one */
+const title = $('#title');
+let li = 0;
+title.innerHTML = title.innerHTML.replace(/(<br>)|(<span class="dot">\.<\/span>)|([^<])/g, (m, br, dot, ch) =>
+  br ? br : `<span class="l" style="--i:${li++}" aria-hidden="true">${dot ? '<span class="dot">.</span>' : ch}</span>`);
+
+/* drifting mosaic: two identical halves so the loop is seamless */
+const cols = innerWidth < 640 ? 5 : 10, rows = innerWidth < 640 ? 9 : 7;
+const order = [...DATA].sort((a, b) => ((a.i * 37) % 55) - ((b.i * 37) % 55));
+let half = '';
+for (let k = 0; k < cols * rows; k++) half += `<img src="${th(order[k % order.length].i)}" alt="" decoding="async">`;
+$('#track').innerHTML = half + half;
+
+/* spotlight follows the pointer, drifts by itself otherwise */
+const hero = $('#hero'), veil = $('#veil'), glow = $('#glow');
+let pointer = null, lx = innerWidth / 2, ly = innerHeight * .45;
+hero.addEventListener('pointermove', e => { pointer = [e.clientX, e.clientY]; });
+hero.addEventListener('pointerleave', () => pointer = null);
+function frame(t) {
+  const r = hero.getBoundingClientRect();
+  if (r.bottom > 0) {
+    let tx, ty;
+    if (pointer) [tx, ty] = [pointer[0] - r.left, pointer[1] - r.top];
+    else { const s = t / 1000; tx = r.width * (.5 + .3 * Math.sin(s * .4)); ty = r.height * (.45 + .2 * Math.sin(s * .63 + 1)); }
+    lx += (tx - lx) * .1; ly += (ty - ly) * .1;
+    veil.style.setProperty('--mx', lx + 'px'); veil.style.setProperty('--my', ly + 'px');
+    veil.style.setProperty('--r', Math.max(220, Math.min(r.width, r.height) * .45) + 'px');
+    glow.style.setProperty('--gx', lx + 'px'); glow.style.setProperty('--gy', ly + 'px');
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* photos */
+const figs = DATA.map(d => {
+  const t = document.createElement('template');
+  t.innerHTML = `<figure class="ph" data-i="${d.i}" tabindex="0"><div class="im" style="background-image:url(${th(d.i)})"><img src="${src(d.i)}" alt="${NAME[d.c]}, realizace ${pad(d.i)}" width="${d.w}" height="${d.h}" loading="lazy" decoding="async"></div><figcaption><b>${NAME[d.c]}</b><span>${pad(d.i)}</span></figcaption></figure>`;
+  return { el: t.content.firstElementChild, r: d.h / d.w };
+});
+/* masonry: each photo goes to the currently shortest column, so the order reads left to right */
+let ncols = 0;
+function layout() {
+  const n = innerWidth < 520 ? 1 : innerWidth < 900 ? 2 : 3;
+  if (n === ncols) return; ncols = n;
+  const box = $('#photos'), cols = [], hs = [];
+  box.innerHTML = '';
+  for (let k = 0; k < n; k++) { const c = document.createElement('div'); c.className = 'col'; box.appendChild(c); cols.push(c); hs.push(0); }
+  figs.forEach(f => { const k = hs.indexOf(Math.min(...hs)); cols[k].appendChild(f.el); hs[k] += f.r + .12; });
+}
+layout();
+addEventListener('resize', layout);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.ph').forEach(el => io.observe(el));
+
+/* lightbox */
+const lb = $('#lb'), lbImg = $('#lbImg');
+let pos = 0;
+function show() { const d = DATA[pos]; lbImg.src = src(d.i); lbImg.alt = `${NAME[d.c]}, realizace ${pad(d.i)}`; $('#lbNum').textContent = `${NAME[d.c]} · ${pad(d.i)} / ${DATA.length}`; }
+function open(i) { pos = DATA.findIndex(d => d.i === i); show(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#lbX').focus(), 50); }
+function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
+function step(d) { pos = (pos + d + DATA.length) % DATA.length; show(); }
+$('#photos').addEventListener('click', e => { const f = e.target.closest('.ph'); if (f) open(+f.dataset.i); });
+$('#photos').addEventListener('keydown', e => { const f = e.target.closest('.ph'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+f.dataset.i); } });
+$('#lbX').addEventListener('click', close); $('#lbPrev').addEventListener('click', () => step(-1)); $('#lbNext').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+let sx = null; lbImg.addEventListener('pointerdown', e => sx = e.clientX); lbImg.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) step(e.clientX < sx ? 1 : -1); sx = null; });
+})();
+</script>
+</body>
+</html>
