@@ -76,8 +76,8 @@ img{display:block}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(4,5,7,.97);display:grid;grid-template-rows:1fr auto;padding:64px 12px 18px;opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.open{opacity:1;pointer-events:auto}
-.lb .stage{min-height:0;display:grid;place-items:center}
-.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;touch-action:pan-y}
+.lb .stage{position:relative;min-height:0}
+.lb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:pan-y}
 .lb .lbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--pad) 0;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
 .lb .navs{display:flex;gap:8px}
 .rb{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;color:var(--ink);transition:border-color .2s}
@@ -126,7 +126,7 @@ img{display:block}
 
 <script>
 (() => {
-const DATA = [[1,"pismena",1077,1200],[2,"pismena",900,1200],[3,"pismena",1077,1200],[4,"pismena",1000,1200],[5,"pismena",1200,515],[6,"pismena",1077,1200],[7,"pismena",1077,1200],[8,"pismena",900,1200],[9,"pismena",1200,675],[10,"pismena",1200,1077],[11,"pismena",1200,515],[12,"pismena",1077,1200],[13,"pismena",1200,1077],[14,"pismena",1200,515],[15,"pismena",394,1200],[16,"pismena",1077,1200],[17,"pismena",1077,1200],[18,"pismena",1077,1200],[19,"pismena",1077,1200],[20,"pismena",1000,1200],[21,"pismena",1000,1200],[22,"loga",1077,1200],[23,"loga",1077,1200],[24,"loga",1000,1200],[25,"loga",1077,1200],[26,"loga",1077,1200],[27,"loga",1077,1200],[28,"loga",900,1200],[29,"loga",900,1200],[30,"loga",1077,1200],[31,"loga",1077,1200],[32,"loga",1077,1200],[33,"boxy",976,1088],[34,"boxy",1200,468],[35,"boxy",900,1200],[36,"boxy",900,1200],[37,"boxy",1200,1077],[38,"boxy",900,1200],[39,"boxy",1200,676],[40,"boxy",1200,515],[41,"boxy",1000,1200],[42,"objekty",896,1200],[43,"objekty",976,1088],[44,"instalace",1200,900],[45,"instalace",1077,1200],[46,"instalace",1200,900],[47,"instalace",1081,1200],[48,"instalace",1200,817],[49,"instalace",1077,1200],[50,"instalace",902,1200],[51,"instalace",1200,900],[52,"instalace",1200,900],[53,"instalace",1200,1200],[54,"instalace",1200,900],[55,"instalace",1000,1200]].map(([i, c, w, h]) => ({ i, c, w, h }));
+const DATA = [[1,"pismena",1077,1200],[2,"pismena",900,1200],[3,"pismena",1077,1200],[4,"pismena",1000,1200],[5,"pismena",1200,515],[6,"pismena",1077,1200],[7,"pismena",1077,1200],[8,"pismena",900,1200],[9,"pismena",1200,675],[10,"pismena",1200,1077],[11,"pismena",1200,515],[12,"pismena",1077,1200],[13,"pismena",1200,1077],[14,"pismena",1200,515],[15,"pismena",394,1200],[16,"pismena",1077,1200],[17,"pismena",1077,1200],[18,"pismena",1077,1200],[19,"pismena",1077,1200],[20,"pismena",1000,1200],[21,"pismena",1000,1200],[22,"loga",1077,1200],[23,"loga",1077,1200],[24,"loga",1000,1200],[25,"loga",1077,1200],[26,"loga",1077,1200],[27,"loga",1077,1200],[28,"loga",900,1200],[29,"loga",900,1200],[30,"loga",1077,1200],[31,"loga",1077,1200],[32,"loga",1077,1200],[33,"boxy",976,1088],[34,"boxy",1200,468],[35,"boxy",900,1200],[36,"boxy",900,1200],[37,"boxy",1200,1077],[38,"boxy",900,1200],[39,"boxy",1200,676],[40,"boxy",1200,515],[41,"boxy",1000,1200],[42,"objekty",896,1200],[43,"objekty",976,1088],[44,"instalace",1200,900],[45,"instalace",1077,1200],[46,"instalace",1200,900],[47,"instalace",1081,1200],[48,"instalace",1200,817],[49,"instalace",1077,1200],[50,"instalace",902,1200],[51,"instalace",1200,900],[52,"instalace",1200,900],[53,"instalace",1200,1200],[54,"instalace",1200,900],[55,"instalace",1000,1200]].map(([i, c, w, h]) => ({ i, c, w, h })).reverse().map((d, k) => ({ ...d, n: k + 1 }));
 const NAME = { pismena: '3D písmena', loga: '3D logo', boxy: 'Světelný box', objekty: '3D objekt', instalace: 'Instalace' };
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
@@ -169,7 +169,7 @@ requestAnimationFrame(frame);
 /* photos */
 const figs = DATA.map(d => {
   const t = document.createElement('template');
-  t.innerHTML = `<figure class="ph" data-i="${d.i}" tabindex="0"><div class="im" style="background-image:url(${th(d.i)})"><img src="${src(d.i)}" alt="${NAME[d.c]}, realizace ${pad(d.i)}" width="${d.w}" height="${d.h}" loading="lazy" decoding="async"></div><figcaption><b>${NAME[d.c]}</b><span>${pad(d.i)}</span></figcaption></figure>`;
+  t.innerHTML = `<figure class="ph" data-i="${d.i}" tabindex="0"><div class="im" style="background-image:url(${th(d.i)})"><img src="${src(d.i)}" alt="${NAME[d.c]}, realizace ${pad(d.n)}" width="${d.w}" height="${d.h}" loading="lazy" decoding="async"></div><figcaption><b>${NAME[d.c]}</b><span>${pad(d.n)}</span></figcaption></figure>`;
   return { el: t.content.firstElementChild, r: d.h / d.w };
 });
 /* masonry: each photo goes to the currently shortest column, so the order reads left to right */
@@ -190,7 +190,7 @@ document.querySelectorAll('.ph').forEach(el => io.observe(el));
 /* lightbox */
 const lb = $('#lb'), lbImg = $('#lbImg');
 let pos = 0;
-function show() { const d = DATA[pos]; lbImg.src = src(d.i); lbImg.alt = `${NAME[d.c]}, realizace ${pad(d.i)}`; $('#lbNum').textContent = `${NAME[d.c]} · ${pad(d.i)} / ${DATA.length}`; }
+function show() { const d = DATA[pos]; lbImg.src = src(d.i); lbImg.alt = `${NAME[d.c]}, realizace ${pad(d.n)}`; $('#lbNum').textContent = `${NAME[d.c]} · ${pad(d.n)} / ${DATA.length}`; }
 function open(i) { pos = DATA.findIndex(d => d.i === i); show(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#lbX').focus(), 50); }
 function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
 function step(d) { pos = (pos + d + DATA.length) % DATA.length; show(); }
